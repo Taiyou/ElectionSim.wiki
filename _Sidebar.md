@@ -1,9 +1,17 @@
-### 目次
+### ElectionSim Wiki
 
+**概要**
 - [[Home|Home]]
 - [[システムアーキテクチャ|Architecture]]
+
+**開発ガイド**
 - [[バックエンド詳細|Backend]]
 - [[フロントエンド詳細|Frontend]]
-- [[AI予測パイプライン|AI-Pipeline]]
 - [[APIリファレンス|API-Reference]]
+
+**機能詳細**
+- [[AI予測パイプライン|AI-Pipeline]]
+- [[データ・ペルソナ|Data-and-Personas]]
+
+**運用**
 - [[セットアップガイド|Setup-Guide]]

@@ -79,7 +79,8 @@ http://localhost:8000/api/v1
   "district": {
     "id": 1,
     "name": "北海道1区",
-    "prefecture": "北海道"
+    "prefecture": "北海道",
+    "prefecture_code": 1
   },
   "prediction": {
     "predicted_party": "LDP",
@@ -101,6 +102,18 @@ http://localhost:8000/api/v1
 
 ---
 
+#### `GET /predictions/district/{district_id}/history`
+
+特定選挙区の予測履歴を返します。
+
+---
+
+#### `GET /predictions/prefecture/{prefecture_code}`
+
+都道府県別の予測一覧を返します。
+
+---
+
 ### 選挙区 (Districts)
 
 #### `GET /districts`
@@ -111,6 +124,39 @@ http://localhost:8000/api/v1
 | パラメータ | 型 | 説明 |
 |-----------|-----|------|
 | `prefecture` | string | 都道府県でフィルター |
+
+---
+
+#### `GET /districts/map-summary`
+
+地図表示用の都道府県別集計データを返します。
+
+**レスポンス例**:
+```json
+[
+  {
+    "prefecture_code": 13,
+    "prefecture": "東京都",
+    "total_districts": 30,
+    "candidates": 120,
+    "leading_party_id": 1,
+    "leading_party_name": "自由民主党",
+    "battleground_count": 8
+  }
+]
+```
+
+---
+
+#### `GET /districts/{district_id}`
+
+選挙区の詳細情報（候補者リスト含む）を返します。
+
+---
+
+#### `GET /districts/prefecture/{prefecture_code}`
+
+都道府県コードで選挙区を取得します。
 
 ---
 
@@ -125,23 +171,173 @@ http://localhost:8000/api/v1
 {
   "blocks": [
     {
+      "id": 1,
       "name": "北海道ブロック",
       "total_seats": 8,
       "seat_distribution": {
-        "LDP": 3,
-        "CDP": 2,
-        "Ishin": 1,
-        "JCP": 1,
-        "Reiwa": 1
+        "LDP": 3, "CDP": 2, "Ishin": 1, "JCP": 1, "Reiwa": 1
       }
     }
   ],
   "total": {
-    "LDP": 62,
-    "CDP": 38
+    "LDP": 62, "CDP": 38
   }
 }
 ```
+
+---
+
+#### `GET /proportional/blocks/{block_id}`
+
+特定ブロックの詳細を返します。
+
+---
+
+### YouTube分析
+
+#### `GET /youtube/summary`
+
+YouTube分析の集計データを返します。
+
+**レスポンス例**:
+```json
+{
+  "total_channels": 12,
+  "total_videos": 85,
+  "total_views": 1250000,
+  "avg_sentiment": 0.15,
+  "channels": [...],
+  "sentiments": [...],
+  "daily_stats": [...]
+}
+```
+
+---
+
+#### `GET /youtube/channels`
+
+政党関連YouTubeチャンネル一覧を返します。
+
+---
+
+#### `GET /youtube/videos`
+
+YouTube動画一覧を返します。
+
+**クエリパラメータ**:
+| パラメータ | 型 | 説明 |
+|-----------|-----|------|
+| `party` | string | 政党でフィルター |
+
+---
+
+#### `GET /youtube/sentiments`
+
+政党別の感情分析結果を返します。
+
+---
+
+#### `GET /youtube/daily`
+
+日別のYouTube統計データを返します。
+
+---
+
+### ニュース・世論調査 (News)
+
+#### `GET /news/summary`
+
+ニュース関連の集計データを返します。
+
+**レスポンス例**:
+```json
+{
+  "total_articles": 350,
+  "articles": [...],
+  "polling": [...],
+  "daily_coverage": [...],
+  "source_breakdown": {
+    "NHK": 45, "朝日新聞": 38, "読売新聞": 42
+  }
+}
+```
+
+---
+
+#### `GET /news/articles`
+
+ニュース記事一覧を返します（ページネーション対応）。
+
+---
+
+#### `GET /news/polling`
+
+世論調査データを返します。
+
+---
+
+#### `GET /news/daily-coverage`
+
+日別の報道量・論調データを返します。
+
+---
+
+#### `GET /news/model-comparison`
+
+外部予測モデルとの比較データを返します。
+
+**レスポンス例**:
+```json
+[
+  {
+    "model_name": "Model A",
+    "model_number": 1,
+    "predictions": [
+      { "party": "LDP", "smd_seats": 185, "pr_seats": 60, "total": 245 },
+      { "party": "CDP", "smd_seats": 50, "pr_seats": 35, "total": 85 }
+    ]
+  }
+]
+```
+
+---
+
+### ペルソナ (Personas)
+
+#### `GET /personas/summary`
+
+有権者ペルソナの全国集計データを返します。
+
+**レスポンス例**:
+```json
+{
+  "total_archetypes": 12,
+  "national_distribution": [
+    { "id": "urban_young", "name_ja": "都市部若年労働者", "percentage": 12.5 },
+    { "id": "suburban_family", "name_ja": "郊外ファミリー", "percentage": 15.2 }
+  ],
+  "top_issues": ["経済・景気", "社会保障", "子育て・教育"],
+  "demographics": [...]
+}
+```
+
+---
+
+#### `GET /personas/demographics`
+
+都道府県別の人口統計データを返します。
+
+---
+
+#### `GET /personas/political`
+
+都道府県別の政治傾向データを返します。
+
+---
+
+#### `GET /personas/prefecture/{prefecture_code}`
+
+特定都道府県の詳細ペルソナデータを返します。
 
 ---
 
@@ -149,7 +345,7 @@ http://localhost:8000/api/v1
 
 #### `GET /prompts`
 
-現在使用中のAIプロンプト一覧を返します。
+現在使用中のAIプロンプトテンプレート一覧を返します。
 
 ---
 
@@ -164,7 +360,7 @@ http://localhost:8000/api/v1
 {
   "status": "healthy",
   "database": "connected",
-  "version": "1.0.0"
+  "version": "0.1.0"
 }
 ```
 
@@ -182,4 +378,17 @@ http://localhost:8000/api/v1
 |----------------|------|
 | 400 | リクエスト不正 |
 | 404 | リソースが見つからない |
+| 422 | バリデーションエラー |
+| 429 | レートリミット超過 |
 | 500 | サーバー内部エラー |
+
+---
+
+## 認証
+
+現在の実装では認証は不要です。OpenRouter APIキーはバックエンド側でのみ使用されます。
+
+## レート制限
+
+- バックエンド → OpenRouter: 30リクエスト/分（`API_RATE_LIMIT_PER_MINUTE`）
+- フロントエンド → バックエンド: 制限なし（ISRキャッシュで緩和）
