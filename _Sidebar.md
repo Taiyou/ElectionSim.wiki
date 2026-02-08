@@ -16,6 +16,8 @@
 **実験**
 - [[実験バージョン管理|Experiment-Versioning]]
 - [[実験結果サマリー|Experiment-Results]]
+- [[先行研究に基づく分析|Prior-Research-Analysis]]
+- [[マルチモデル実験提案|Multi-Model-Proposal]]
 - [[アーカイブ・再現性|Archive-Reproducibility]]
 
 **運用**
