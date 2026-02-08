@@ -12,6 +12,7 @@
 **機能詳細**
 - [[AI予測パイプライン|AI-Pipeline]]
 - [[データ・ペルソナ|Data-and-Personas]]
+- [[実績比較|Comparison]]
 
 **実験**
 - [[実験バージョン管理|Experiment-Versioning]]

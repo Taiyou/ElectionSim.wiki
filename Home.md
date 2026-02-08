@@ -72,6 +72,7 @@
 - [[実験バージョン管理|Experiment-Versioning]] - 実験設計・結果・バージョン管理
 - [[実験結果サマリー|Experiment-Results]] - 全実験の結果と比較分析
 - [[アーカイブ・再現性|Archive-Reproducibility]] - データアーカイブと実験再現手順
+- [[実績比較|Comparison]] - シミュレーション vs 実選挙結果の精度比較
 - [[セットアップガイド|Setup-Guide]] - 環境構築・起動手順
 
 ## クイックスタート
@@ -108,4 +109,5 @@ docker compose up -d
 | YouTube | `/youtube` | チャンネル・動画・感情分析 |
 | ペルソナ | `/personas` | 15類型の有権者分析・政党親和性 |
 | モデル比較 | `/models` | ルールベース vs LLMの比較 |
+| 実績比較 | `/comparison` | シミュレーション予測 vs 実選挙結果の精度評価 |
 | 仕組み解説 | `/how-it-works` | システム動作説明 |
