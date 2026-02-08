@@ -79,6 +79,8 @@
 - [[データ・ペルソナ|Data-and-Personas]] - 有権者ペルソナ・選挙区データ・データソース
 - [[実験バージョン管理|Experiment-Versioning]] - 実験設計・結果・バージョン管理
 - [[実験結果サマリー|Experiment-Results]] - 全実験の結果と比較分析
+- [[v10a / v10b 実験概要|Experiment-v10a-v10b]] - 人口統計ペルソナ + LLM投票（記憶あり/なし）
+- [[天気API統合 (WeatherService)|Weather-API-Integration]] - リアルタイム天気データ取得・投票率修正
 - [[アーカイブ・再現性|Archive-Reproducibility]] - データアーカイブと実験再現手順
 - [[実績比較|Comparison]] - シミュレーション vs 実選挙結果の精度比較
 - [[説明可能性|Explainability]] - 予測根拠の説明データ・6要因モデル・拡張提案
