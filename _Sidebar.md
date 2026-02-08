@@ -13,6 +13,7 @@
 - [[AI予測パイプライン|AI-Pipeline]]
 - [[データ・ペルソナ|Data-and-Personas]]
 - [[実績比較|Comparison]]
+- [[説明可能性|Explainability]]
 
 **実験**
 - [[実験バージョン管理|Experiment-Versioning]]

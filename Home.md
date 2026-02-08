@@ -73,6 +73,7 @@
 - [[実験結果サマリー|Experiment-Results]] - 全実験の結果と比較分析
 - [[アーカイブ・再現性|Archive-Reproducibility]] - データアーカイブと実験再現手順
 - [[実績比較|Comparison]] - シミュレーション vs 実選挙結果の精度比較
+- [[説明可能性|Explainability]] - 予測根拠の説明データ・6要因モデル・拡張提案
 - [[セットアップガイド|Setup-Guide]] - 環境構築・起動手順
 
 ## クイックスタート
