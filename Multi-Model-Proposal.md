@@ -20,14 +20,13 @@
 
 OpenRouter経由で利用可能な以下のモデルでの実験を提案する。
 
-### 実施モデル一覧（4モデル、決定済み）
+### 実施モデル一覧（3モデル、決定済み）
 
 | 優先度 | モデル | OpenRouter ID | 選定理由 | 推定コスト/10区 |
 |--------|--------|--------------|---------|----------------|
-| 1 | **GPT-4o** | `openai/gpt-4o` | 先行研究で最も左派バイアスが強いと報告。Claudeとの対照実験に最適 | ~$5-8 |
-| 2 | **DeepSeek V3** | `deepseek/deepseek-chat` | ニュートラルに近いと報告。コスト1/40でコスパ優秀。全289区展開の最有力候補 | ~$0.3-0.5 |
-| 3 | **Gemini 2.0 Flash** | `google/gemini-2.0-flash-001` | Googleモデルは比較的ニュートラル。高速・低コスト。キャッシュ90%割引あり | ~$0.5-1 |
-| 4 | **Qwen 2.5 72B** | `qwen/qwen-2.5-72b-instruct` | Alibaba発。日本語能力が高く東アジア文脈の理解度に期待。異なる文化圏の視点 | ~$0.5-1 |
+| 1 | **DeepSeek V3** | `deepseek/deepseek-chat` | ニュートラルに近いと報告。コスト1/40でコスパ優秀。全289区展開の最有力候補 | ~$0.3-0.5 |
+| 2 | **Gemini 2.0 Flash** | `google/gemini-2.0-flash-001` | Googleモデルは比較的ニュートラル。高速・低コスト。キャッシュ90%割引あり | ~$0.5-1 |
+| 3 | **Qwen 2.5 72B** | `qwen/qwen-2.5-72b-instruct` | Alibaba発。日本語能力が高く東アジア文脈の理解度に期待。異なる文化圏の視点 | ~$0.5-1 |
 
 ### 選定の根拠
 
@@ -36,14 +35,14 @@ OpenRouter経由で利用可能な以下のモデルでの実験を提案する�
 
 左派 ←──────────────────────────────→ 右派
   │                                     │
-  GPT-4o   Claude   Gemini   DeepSeek   Qwen
-  │        Sonnet   Flash    V3         2.5
-  │          │        │        │         │
-  ▼          ▼        ▼        ▼         ▼
- 強い       中程度    弱い     ほぼ       不明
- 左派       左派     左派     ニュートラル  （東アジア視点）
+  Claude     Gemini     DeepSeek     Qwen
+  Sonnet     Flash      V3           2.5
+    │          │          │           │
+    ▼          ▼          ▼           ▼
+  中程度      弱い       ほぼ         不明
+  左派       左派       ニュートラル   （東アジア視点）
 
- ★ 実施決定モデル: GPT-4o / DeepSeek V3 / Gemini 2.0 Flash / Qwen 2.5 72B
+ ★ 実施決定モデル: DeepSeek V3 / Gemini 2.0 Flash / Qwen 2.5 72B
  ★ ベースライン:   Claude Sonnet 4（既存v8a/v8b）
 ```
 
@@ -65,8 +64,6 @@ Stage 3: 事後キャリブレーション  ← 全モデル共通（strength=0.
 
 | 実験ID | モデル | 選挙区 | シード | キャリブレーション | 目的 |
 |--------|--------|--------|--------|-------------------|------|
-| v10a-gpt4o | GPT-4o | 10（パイロット） | 42 | あり | 左派バイアス最大モデルとの対照 |
-| v10b-gpt4o | GPT-4o | 10（パイロット） | 42 | なし | キャリブレーション効果のモデル依存性 |
 | v10a-deepseek | DeepSeek V3 | 10（パイロット） | 42 | あり | ニュートラルモデルの結果検証 |
 | v10b-deepseek | DeepSeek V3 | 10（パイロット） | 42 | なし | 低バイアスモデルでのキャリブレーション不要性検証 |
 | v10a-gemini | Gemini 2.0 Flash | 10（パイロット） | 42 | あり | Googleモデルのバランス感覚検証 |
@@ -92,10 +89,6 @@ Stage 3: 事後キャリブレーション  ← 全モデル共通（strength=0.
 各モデルの実行コマンドは以下の通り:
 
 ```bash
-# GPT-4o（キャリブレーションあり/なし）
-python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model openai/gpt-4o
-python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model openai/gpt-4o --no-calibration
-
 # DeepSeek V3（キャリブレーションあり/なし）
 python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model deepseek/deepseek-chat
 python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model deepseek/deepseek-chat --no-calibration
@@ -143,29 +136,28 @@ python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model qwen/qwe
 
 ## 5. 実装スケジュール
 
-### Phase A: パイロット10区で4モデル実験（コード変更不要）
+### Phase A: パイロット10区で3モデル実験（コード変更不要）
 
-1. GPT-4o でパイロット10区実行（キャリブレーションあり/なし）
-2. DeepSeek V3 でパイロット10区実行（キャリブレーションあり/なし）
-3. Gemini 2.0 Flash でパイロット10区実行（キャリブレーションあり/なし）
-4. Qwen 2.5 72B でパイロット10区実行（キャリブレーションあり/なし）
-5. Claude v8a/v8bとの比較レポート作成
+1. DeepSeek V3 でパイロット10区実行（キャリブレーションあり/なし）
+2. Gemini 2.0 Flash でパイロット10区実行（キャリブレーションあり/なし）
+3. Qwen 2.5 72B でパイロット10区実行（キャリブレーションあり/なし）
+4. Claude v8a/v8bとの比較レポート作成
 
-推定総コスト: **~$7-12**（8実験、全モデル合計）
+推定総コスト: **~$2-5**（6実験、全モデル合計）
 
 ### Phase B: 分析・アンサンブル構築
 
-6. モデル間バイアスの定量比較（政党別議席数、選挙区一致率、アーキタイプ別投票パターン）
-7. 5モデル（Claude + 4新規）のアンサンブル予測の構成と評価
-8. キャリブレーション効果のモデル依存性分析
+5. モデル間バイアスの定量比較（政党別議席数、選挙区一致率、アーキタイプ別投票パターン）
+6. 4モデル（Claude + 3新規）のアンサンブル予測の構成と評価
+7. キャリブレーション効果のモデル依存性分析
 
 ### Phase C: 全289区展開
 
-9. コスト効率の良いモデル（DeepSeek V3, Gemini Flash）で289選挙区展開
-10. 選挙後の実結果との比較
-11. 論文・レポート用の分析
+8. コスト効率の良いモデル（DeepSeek V3, Gemini Flash）で289選挙区展開
+9. 選挙後の実結果との比較
+10. 論文・レポート用の分析
 
-推定総コスト: **DeepSeek全区 ~$10 / Gemini全区 ~$15 / GPT-4o全区 ~$150-250**
+推定総コスト: **DeepSeek全区 ~$10 / Gemini全区 ~$15 / Qwen全区 ~$15**
 
 ---
 
@@ -175,7 +167,7 @@ python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model qwen/qwe
 
 1. **モデル間バイアスの定量比較**: 日本の選挙文脈で、複数LLMの政治的バイアスを初めて体系的に比較
 2. **キャリブレーション効果のモデル依存性**: 事後キャリブレーションがモデルによって効果が異なるか検証
-3. **アンサンブル予測の有効性**: 複数モデルの統合が単一モデルより正確か検証
+3. **アンサンブル予測の有効性**: 4モデルの統合が単一モデルより正確か検証
 
 ### 6.2 実用的貢献
 
@@ -187,7 +179,6 @@ python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model qwen/qwe
 
 | モデル | 期待される知見 |
 |--------|-------------|
-| GPT-4o | Claude以上のChudo偏重が見られるか。先行研究の「最も強い左派バイアス」が日本の文脈でも成立するか |
 | DeepSeek V3 | ニュートラルな結果が得られればLDP優勢に。コスト1/40で全289区展開の最有力候補 |
 | Gemini 2.0 Flash | Googleモデルのバランス感覚。高速かつ低コストで全区展開の第2候補 |
 | Qwen 2.5 72B | 東アジア文脈の理解度。日本の政治構造により親和的な結果が得られる可能性。日本語能力の高さにも期待 |
@@ -207,11 +198,11 @@ python scripts/run_v8_calibrated_vote.py --mode pilot --seed 42 --model qwen/qwe
 
 ## 8. まとめ
 
-Claude Sonnet 4に加えて**GPT-4o, DeepSeek V3, Gemini 2.0 Flash, Qwen 2.5 72B**の4モデルで実験を行う。
+Claude Sonnet 4に加えて**DeepSeek V3, Gemini 2.0 Flash, Qwen 2.5 72B**の3モデルで実験を行う。
 
-- **バイアスの多様性**: 左派バイアス最大（GPT-4o）、ニュートラル（DeepSeek）、中間（Gemini）、東アジア視点（Qwen）でバイアスのスペクトルをカバー
-- **コスト効率**: DeepSeek V3（~$0.3-0.5/10区）とGemini Flash（~$0.5-1/10区）により、全289区展開のコスト障壁を大幅に低減
-- **アンサンブル**: 5モデル（Claude含む）のアンサンブル予測により、単一モデルの精度を上回る可能性が高い（FlockVote, Stanford Bias Study）
+- **バイアスの多様性**: ニュートラル（DeepSeek）、弱い左派（Gemini）、東アジア視点（Qwen）でClaude（中程度左派）とは異なるバイアス特性をカバー
+- **コスト効率**: 3モデルとも低コスト（~$0.3-1/10区）。全289区展開でもDeepSeek ~$10、Gemini/Qwen ~$15と実用的
+- **アンサンブル**: 4モデル（Claude含む）のアンサンブル予測により、単一モデルの精度を上回る可能性が高い（FlockVote, Stanford Bias Study）
 - **コード変更不要**: 既存の `--model` 引数で即座に実行可能
 
 ## 参考文献
