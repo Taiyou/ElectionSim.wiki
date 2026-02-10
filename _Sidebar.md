@@ -25,6 +25,7 @@
 - [[先行研究に基づく分析|Prior-Research-Analysis]]
 - [[マルチモデル実験提案|Multi-Model-Proposal]]
 - [[アーカイブ・再現性|Archive-Reproducibility]]
+- [[制約・限界|Limitations]]
 
 **運用**
 - [[セットアップガイド|Setup-Guide]]
